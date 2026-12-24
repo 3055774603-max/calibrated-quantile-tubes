@@ -1,0 +1,170 @@
+# Calibrated Lead-Time Quantile Tubes for Committed Mobile-Robot Motion Through Pedestrian Crossings
+
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0001--2511--9118-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0001-2511-9118)
+![TechRxiv](https://img.shields.io/badge/TechRxiv-preprint%20DOI%20pending-orange)
+
+Official code, generated episode lists and result logs for the manuscript **"Calibrated Lead-Time Quantile Tubes for Committed Mobile-Robot Motion Through Pedestrian Crossings"** by Hongwei Lu.
+
+## Overview
+
+A mobile robot that executes a block of several cells before observing again must decide in advance how large the region reserved for a pedestrian should be at each future step. This repository implements a lead-time radial quantile tube: a radius table indexed by prediction lead, built from constant-velocity residuals on ETH at level 0.99, and scaled by a single expansion factor. The factor is selected on Hotel validation episodes under an arrival cap (17 steps) and re-solved when the commit length, the crossing geometry or the pedestrian arrival step changes. The calibrated tube is evaluated on 240 held-out UCY episodes against an expanded ellipse, an unexpanded ellipse, an unexpanded tube, fixed-radius disks and a point predictor.
+
+| Geometry of the crossing | Avoidance trajectories on one episode |
+|---|---|
+| ![Geometry](figures/fig02_geometry.png) | ![Trajectories](figures/fig04_trajectory.png) |
+| **Figure 2.** Lead-4 slice of the crossing: forecast, level-0.99 radial tube, expanded tube and recorded crosser at the crossing cell. | **Figure 4.** One test episode (Zara02, episode 42): the expanded tube waits and passes; the unexpanded tube collides at cell 8 at step 8. |
+
+## Key Results
+
+Design-point test on the 240 held-out UCY episodes (80 Zara01, 80 Zara02, 80 Students03), commit length 4 cells, level 0.99 (Table 1 of the manuscript):
+
+| Method | Success (%) | Collision (%) | Timeout (%) | Arrival (steps) | Planning time (ms) |
+|---|---:|---:|---:|---:|---:|
+| **Expanded tube (α = 1.4)** | **99.2** | **0.0** | 0.8 | 16.96 | 9.20 |
+| Expanded ellipse (α = 1.8) | 98.8 | 1.2 | 0.0 | 15.89 | — |
+| Unexpanded tube (α = 1.0) | 94.6 | 5.4 | 0.0 | 16.11 | 6.84 |
+| Ellipse (α = 1.0) | 88.8 | 11.2 | 0.0 | 15.56 | 7.24 |
+| Radius 1 cell | 82.9 | 17.1 | 0.0 | 15.51 | 7.89 |
+| Point predictor | 59.2 | 40.8 | 0.0 | 15.03 | 6.54 |
+| Radius 3 cells | 0.4 | 0.4 | 99.2 | 17.00 | 8.20 |
+| Current cell | 0.0 | 100.0 | 0.0 | — | 0.53 |
+
+Exact McNemar tests on paired outcomes (expanded tube vs rival): expanded ellipse 2 vs 1 (p = 1); ellipse 26 vs 1 (p = 4.17 × 10⁻⁷); unexpanded tube 13 vs 2 (p = 7.39 × 10⁻³); radius 1 cell 41 vs 2 (p = 2.15 × 10⁻¹⁰); point predictor 96 vs 0 (p = 2.52 × 10⁻²⁹).
+
+## Data
+
+The experiments use five public pedestrian trajectory files distributed by [OpenTraj](https://github.com/crowdbotp/OpenTraj): ETH (fit, 284 trajectories after resampling), Hotel (validation, 123), Zara01 (140), Zara02 (188) and Students03 (315).
+
+Raw datasets are **not redistributed** in this repository. `src/run_experiment.py` downloads the five `obsmat.txt` files into `data/raw/` when they are missing:
+
+```bash
+python src/run_experiment.py   # data are fetched automatically on first run
+```
+
+Expected layout (created by the download helper):
+
+```text
+data/raw/
+├── eth.txt
+├── hotel.txt
+├── students03.txt
+├── zara01.txt
+└── zara02.txt
+```
+
+Please follow the original dataset terms and cite the corresponding publications (ETH: Pellegrini et al., 2009; UCY: Lerner et al., 2007; OpenTraj: Amirian et al., 2018) when using the data.
+
+The generated episode lists are included so the rollouts can be replayed without the raw files:
+
+```text
+episodes/
+├── validation_hotel.json   # 60 Hotel validation episodes (seed 20261114)
+├── test_zara01.json        # 80 Zara01 test episodes (seed 20261115)
+├── test_zara02.json        # 80 Zara02 test episodes (seed 20261116)
+└── test_students03.json    # 80 Students03 test episodes (seed 20261117)
+```
+
+Each JSON file stores the world-frame coordinates (in cells) of the crosser and the side-lane neighbour for every episode. `src/export_episodes.py` regenerates these files deterministically from the raw data.
+
+## Quick Start
+
+```bash
+git clone https://github.com/3055774603-max/calibrated-quantile-tubes.git
+cd calibrated-quantile-tubes
+python -m venv .venv
+# Windows: .venv\Scripts\activate ; Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Reproduce the main test (Table 1)
+
+```bash
+python src/run_experiment.py
+```
+
+This downloads the raw data if needed, selects the expansion on Hotel, evaluates the 240 test episodes and writes `results/runs.csv` and `results/summary.json`.
+
+### Reproduce the ablation studies
+
+```bash
+python src/study_v3.py all        # commit-aware calibration, coverage, noise, five further draws
+python src/study_v3_geometry.py   # crossing-cell and side-lane-offset shifts (merges into study_v3.json)
+python src/study_extra.py         # longest-clear-prefix rule, commit, gate and offset baselines
+python src/study_arrival.py       # arrival-time shifts: results/arrival_study.json
+```
+
+`src/study_v3.py` also accepts individual stage names (`check`, `cac`, `coverage`, `noise`, `replicate`).
+
+### Regenerate the figures
+
+```bash
+python src/draw_v3.py          # Figures 1, 2, 3, 5, 6, 8, 9, 10, 12, 13, 16, 17, 18
+python src/draw_trajectory.py  # Figure 4
+python src/draw_extra.py       # Figures 7, 11, 14, 15
+```
+
+### Regenerate the episode lists
+
+```bash
+python src/export_episodes.py
+```
+
+## Repository Structure
+
+```text
+calibrated-quantile-tubes/
+├── src/
+│   ├── run_experiment.py        # quantile fit, Hotel calibration rule, rollouts, main test
+│   ├── study_v3.py              # commit-aware calibration, coverage, noise, further draws
+│   ├── study_v3_geometry.py     # gate / side-lane offset shifts
+│   ├── study_extra.py           # prefix rule, commit, gate, offset baselines
+│   ├── study_arrival.py         # arrival-time shift experiments
+│   ├── export_episodes.py       # deterministic export of episode lists
+│   ├── draw_v3.py               # main figures (Arial, 600 dpi, colour-blind-safe palette)
+│   ├── draw_trajectory.py       # trajectory illustration (Figure 4)
+│   └── draw_extra.py            # unreachable, commit shares and arrival figures
+├── results/
+│   ├── summary.json             # main design point, Table 1 values, forecast-unreachable counts
+│   ├── runs.csv                 # one row per method / scene / episode
+│   ├── study_v3.json            # commit-aware calibration, coverage, noise, replicate draws, geometry
+│   ├── extra_study.json         # prefix / commit / gate / offset studies
+│   ├── prefix_test.json         # longest-clear-prefix test results
+│   └── arrival_study.json       # arrival-time shifts (Table 6 and Figure 15)
+├── episodes/                    # generated episode lists (validation + test)
+├── figures/                     # final figures of the manuscript (PNG, 600 dpi)
+├── data/                        # raw data directory (not tracked; see Data)
+├── LICENSE                      # MIT
+├── requirements.txt
+└── README.md
+```
+
+## Reproducibility Notes
+
+- All scripts use paths relative to the repository root; no local absolute paths are required.
+- Seeds: Hotel validation `20261114` (60 episodes); test seeds `20261115` (Zara01), `20261116` (Zara02), `20261117` (Students03), 80 episodes each.
+- Fixed parameters: 0.45 m cells, horizon 12, gate cell 8, goal cell 14, commit 4, deadline 18 steps, side-lane offset 2.2 cells, quantile level 0.99, expansion 1.4 (re-solved where stated).
+- The stochastic elements are seeded (`numpy.random.default_rng`), so the episode lists and all reported numbers are deterministic.
+- Code: Python 3.12; dependencies are `numpy` and `matplotlib` only. Tested with `numpy 2.4.4` and `matplotlib 3.10.9`.
+
+## Citation
+
+If this repository or the manuscript is useful, please cite the TechRxiv preprint (the DOI will be inserted after posting):
+
+```bibtex
+@misc{lu2026calibrated,
+  author       = {Lu, Hongwei},
+  title        = {Calibrated Lead-Time Quantile Tubes for Committed Mobile-Robot Motion Through Pedestrian Crossings},
+  year         = {2026},
+  howpublished = {TechRxiv preprint},
+  note         = {Preprint DOI to be inserted upon posting}
+}
+```
+
+Author: Hongwei Lu, Department of Automation, School of Information Engineering, Nanchang University, Nanchang 330031, China.
+ORCID: [0009-0001-2511-9118](https://orcid.org/0009-0001-2511-9118). Correspondence: 5905123081@email.ncu.edu.cn.
+
+## License
+
+Code and generated artefacts in this repository are released under the [MIT License](LICENSE).

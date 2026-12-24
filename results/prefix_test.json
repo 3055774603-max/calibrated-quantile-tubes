@@ -1,0 +1,164 @@
+{
+  "pooled": {
+    "RAD": {
+      "n": 240,
+      "success": 0.9583333333333334,
+      "collision": 0.041666666666666664,
+      "timeout": 0.0,
+      "arrival": 15.008695652173913,
+      "n_success": 230
+    },
+    "RAW": {
+      "n": 240,
+      "success": 0.9208333333333333,
+      "collision": 0.07916666666666666,
+      "timeout": 0.0,
+      "arrival": 15.0,
+      "n_success": 221
+    },
+    "ELL": {
+      "n": 240,
+      "success": 0.8708333333333333,
+      "collision": 0.12916666666666668,
+      "timeout": 0.0,
+      "arrival": 15.0,
+      "n_success": 209
+    },
+    "NEAR": {
+      "n": 240,
+      "success": 0.8291666666666667,
+      "collision": 0.17083333333333334,
+      "timeout": 0.0,
+      "arrival": 16.0,
+      "n_success": 199
+    },
+    "CV": {
+      "n": 240,
+      "success": 0.5916666666666667,
+      "collision": 0.4083333333333333,
+      "timeout": 0.0,
+      "arrival": 15.0,
+      "n_success": 142
+    },
+    "WIDE": {
+      "n": 240,
+      "success": 0.08333333333333333,
+      "collision": 0.004166666666666667,
+      "timeout": 0.9125,
+      "arrival": 17.95,
+      "n_success": 20
+    },
+    "REACT": {
+      "n": 240,
+      "success": 0.0,
+      "collision": 1.0,
+      "timeout": 0.0,
+      "arrival": null,
+      "n_success": 0
+    }
+  },
+  "by_scene": {
+    "zara01": {
+      "RAD": {
+        "n": 80,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 80
+      },
+      "ELL": {
+        "n": 80,
+        "success": 0.9875,
+        "collision": 0.0125,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 79
+      },
+      "NEAR": {
+        "n": 80,
+        "success": 0.9,
+        "collision": 0.1,
+        "timeout": 0.0,
+        "arrival": 16.0,
+        "n_success": 72
+      },
+      "CV": {
+        "n": 80,
+        "success": 0.75,
+        "collision": 0.25,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 60
+      }
+    },
+    "zara02": {
+      "RAD": {
+        "n": 80,
+        "success": 0.975,
+        "collision": 0.025,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 78
+      },
+      "ELL": {
+        "n": 80,
+        "success": 0.925,
+        "collision": 0.075,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 74
+      },
+      "NEAR": {
+        "n": 80,
+        "success": 0.875,
+        "collision": 0.125,
+        "timeout": 0.0,
+        "arrival": 16.0,
+        "n_success": 70
+      },
+      "CV": {
+        "n": 80,
+        "success": 0.6625,
+        "collision": 0.3375,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 53
+      }
+    },
+    "students03": {
+      "RAD": {
+        "n": 80,
+        "success": 0.9,
+        "collision": 0.1,
+        "timeout": 0.0,
+        "arrival": 15.027777777777779,
+        "n_success": 72
+      },
+      "ELL": {
+        "n": 80,
+        "success": 0.7,
+        "collision": 0.3,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 56
+      },
+      "NEAR": {
+        "n": 80,
+        "success": 0.7125,
+        "collision": 0.2875,
+        "timeout": 0.0,
+        "arrival": 16.0,
+        "n_success": 57
+      },
+      "CV": {
+        "n": 80,
+        "success": 0.3625,
+        "collision": 0.6375,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 29
+      }
+    }
+  }
+}

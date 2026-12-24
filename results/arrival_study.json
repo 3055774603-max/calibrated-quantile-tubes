@@ -1,0 +1,1206 @@
+{
+  "-3": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.083333333333334,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.15,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.416666666666666,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.366666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.083333333333332,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.45,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.0,
+        "timeout": 0.008333333333333333,
+        "arrival": 16.46638655462185,
+        "n_success": 238
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.083333333333334,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.116666666666667,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.266666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9958333333333333,
+        "collision": 0.004166666666666667,
+        "timeout": 0.0,
+        "arrival": 14.99581589958159,
+        "n_success": 239
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.9875,
+        "collision": 0.008333333333333333,
+        "timeout": 0.004166666666666667,
+        "arrival": 15.523206751054852,
+        "n_success": 237
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 14.183333333333334,
+        "n_success": 240
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 14.054166666666667,
+        "n_success": 240
+      }
+    }
+  },
+  "-2": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.1,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.233333333333333,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.366666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.1,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.483333333333334,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9791666666666666,
+        "collision": 0.0,
+        "timeout": 0.020833333333333332,
+        "arrival": 16.506382978723405,
+        "n_success": 235
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.083333333333334,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.116666666666667,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.266666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.008333333333333333,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 238
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.9958333333333333,
+        "collision": 0.0,
+        "timeout": 0.004166666666666667,
+        "arrival": 15.552301255230125,
+        "n_success": 239
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 0.9958333333333333,
+        "collision": 0.004166666666666667,
+        "timeout": 0.0,
+        "arrival": 14.338912133891213,
+        "n_success": 239
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 0.9958333333333333,
+        "collision": 0.004166666666666667,
+        "timeout": 0.0,
+        "arrival": 14.06694560669456,
+        "n_success": 239
+      }
+    }
+  },
+  "-1": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.3,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.983333333333333,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.183333333333334,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.85,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.016666666666666,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.216666666666665,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.85,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9291666666666667,
+        "collision": 0.0,
+        "timeout": 0.07083333333333333,
+        "arrival": 16.681614349775785,
+        "n_success": 223
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.116666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.383333333333333,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.766666666666667,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.933333333333334,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.983333333333333,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.058333333333334,
+        "n_success": 240
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.9875,
+        "collision": 0.0,
+        "timeout": 0.0125,
+        "arrival": 16.09282700421941,
+        "n_success": 237
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 0.9958333333333333,
+        "collision": 0.004166666666666667,
+        "timeout": 0.0,
+        "arrival": 15.196652719665272,
+        "n_success": 239
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 0.9958333333333333,
+        "collision": 0.004166666666666667,
+        "timeout": 0.0,
+        "arrival": 14.581589958158995,
+        "n_success": 239
+      }
+    }
+  },
+  "0": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 1.4,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 0.9833333333333333,
+          "collision": 0.016666666666666666,
+          "timeout": 0.0,
+          "arrival": 15.423728813559322,
+          "n_success": 59
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.0,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.216666666666665,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.716666666666665,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 17.0,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 17.016666666666666,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 17.516666666666666,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.0,
+        "timeout": 0.008333333333333333,
+        "arrival": 16.95798319327731,
+        "n_success": 238
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 0.9833333333333333,
+          "collision": 0.016666666666666666,
+          "timeout": 0.0,
+          "arrival": 15.169491525423728,
+          "n_success": 59
+        },
+        "0.8": {
+          "n": 60,
+          "success": 0.9833333333333333,
+          "collision": 0.016666666666666666,
+          "timeout": 0.0,
+          "arrival": 15.423728813559322,
+          "n_success": 59
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.666666666666666,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.95,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.966666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.983333333333333,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.983333333333333,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9875,
+        "collision": 0.0125,
+        "timeout": 0.0,
+        "arrival": 15.886075949367088,
+        "n_success": 237
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.0,
+        "timeout": 0.008333333333333333,
+        "arrival": 16.95798319327731,
+        "n_success": 238
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 0.9458333333333333,
+        "collision": 0.05416666666666667,
+        "timeout": 0.0,
+        "arrival": 16.110132158590307,
+        "n_success": 227
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 0.8875,
+        "collision": 0.1125,
+        "timeout": 0.0,
+        "arrival": 15.55868544600939,
+        "n_success": 213
+      }
+    }
+  },
+  "1": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 0.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.35,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.833333333333332,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 17.066666666666666,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 17.616666666666667,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 18.0,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 18.0,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 0.55,
+          "collision": 0.0,
+          "timeout": 0.45,
+          "arrival": 18.0,
+          "n_success": 33
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9791666666666666,
+        "collision": 0.020833333333333332,
+        "timeout": 0.0,
+        "arrival": 16.19148936170213,
+        "n_success": 235
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.033333333333333,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.05,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 0.9333333333333333,
+          "collision": 0.06666666666666667,
+          "timeout": 0.0,
+          "arrival": 14.053571428571429,
+          "n_success": 56
+        },
+        "1.2": {
+          "n": 60,
+          "success": 0.9166666666666666,
+          "collision": 0.08333333333333333,
+          "timeout": 0.0,
+          "arrival": 14.10909090909091,
+          "n_success": 55
+        },
+        "1.4": {
+          "n": 60,
+          "success": 0.9333333333333333,
+          "collision": 0.06666666666666667,
+          "timeout": 0.0,
+          "arrival": 14.553571428571429,
+          "n_success": 56
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.966666666666665,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 16.966666666666665,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.925,
+        "collision": 0.075,
+        "timeout": 0.0,
+        "arrival": 16.76126126126126,
+        "n_success": 222
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.9458333333333333,
+        "collision": 0.03333333333333333,
+        "timeout": 0.020833333333333332,
+        "arrival": 17.94273127753304,
+        "n_success": 227
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 0.9791666666666666,
+        "collision": 0.020833333333333332,
+        "timeout": 0.0,
+        "arrival": 16.685106382978724,
+        "n_success": 235
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 0.9458333333333333,
+        "collision": 0.05416666666666667,
+        "timeout": 0.0,
+        "arrival": 14.079295154185022,
+        "n_success": 227
+      }
+    }
+  },
+  "2": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 0.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.133333333333333,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 0.9833333333333333,
+          "collision": 0.016666666666666666,
+          "timeout": 0.0,
+          "arrival": 14.152542372881356,
+          "n_success": 59
+        },
+        "1.2": {
+          "n": 60,
+          "success": 0.75,
+          "collision": 0.05,
+          "timeout": 0.2,
+          "arrival": 14.466666666666667,
+          "n_success": 45
+        },
+        "1.4": {
+          "n": 60,
+          "success": 0.0,
+          "collision": 0.0,
+          "timeout": 1.0,
+          "arrival": null,
+          "n_success": 0
+        },
+        "1.6": {
+          "n": 60,
+          "success": 0.0,
+          "collision": 0.0,
+          "timeout": 1.0,
+          "arrival": null,
+          "n_success": 0
+        },
+        "1.8": {
+          "n": 60,
+          "success": 0.0,
+          "collision": 0.0,
+          "timeout": 1.0,
+          "arrival": null,
+          "n_success": 0
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9791666666666666,
+        "collision": 0.020833333333333332,
+        "timeout": 0.0,
+        "arrival": 14.102127659574467,
+        "n_success": 235
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.083333333333334,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.116666666666667,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.266666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9375,
+        "collision": 0.0625,
+        "timeout": 0.0,
+        "arrival": 15.151111111111112,
+        "n_success": 225
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.04583333333333333,
+        "collision": 0.016666666666666666,
+        "timeout": 0.9375,
+        "arrival": 15.818181818181818,
+        "n_success": 11
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 0.9541666666666667,
+        "collision": 0.0375,
+        "timeout": 0.008333333333333333,
+        "arrival": 14.270742358078603,
+        "n_success": 229
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 14.058333333333334,
+        "n_success": 240
+      }
+    }
+  },
+  "3": {
+    "n_hotel": 60,
+    "n_test": 240,
+    "RAD": {
+      "pick": 0.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.083333333333334,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 0.9833333333333333,
+          "collision": 0.0,
+          "timeout": 0.016666666666666666,
+          "arrival": 14.11864406779661,
+          "n_success": 59
+        },
+        "1.2": {
+          "n": 60,
+          "success": 0.8833333333333333,
+          "collision": 0.0,
+          "timeout": 0.11666666666666667,
+          "arrival": 14.18867924528302,
+          "n_success": 53
+        },
+        "1.4": {
+          "n": 60,
+          "success": 0.016666666666666666,
+          "collision": 0.0,
+          "timeout": 0.9833333333333333,
+          "arrival": 15.0,
+          "n_success": 1
+        },
+        "1.6": {
+          "n": 60,
+          "success": 0.0,
+          "collision": 0.0,
+          "timeout": 1.0,
+          "arrival": null,
+          "n_success": 0
+        },
+        "1.8": {
+          "n": 60,
+          "success": 0.0,
+          "collision": 0.0,
+          "timeout": 1.0,
+          "arrival": null,
+          "n_success": 0
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9875,
+        "collision": 0.0,
+        "timeout": 0.0125,
+        "arrival": 14.059071729957806,
+        "n_success": 237
+      }
+    },
+    "ELLX": {
+      "pick": 1.8,
+      "hotel": {
+        "0.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "0.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.016666666666667,
+          "n_success": 60
+        },
+        "1.0": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.083333333333334,
+          "n_success": 60
+        },
+        "1.2": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.116666666666667,
+          "n_success": 60
+        },
+        "1.4": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 14.266666666666667,
+          "n_success": 60
+        },
+        "1.6": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        },
+        "1.8": {
+          "n": 60,
+          "success": 1.0,
+          "collision": 0.0,
+          "timeout": 0.0,
+          "arrival": 15.0,
+          "n_success": 60
+        }
+      },
+      "test": {
+        "n": 240,
+        "success": 0.9666666666666667,
+        "collision": 0.029166666666666667,
+        "timeout": 0.004166666666666667,
+        "arrival": 14.987068965517242,
+        "n_success": 232
+      }
+    },
+    "RAD_frozen": {
+      "test": {
+        "n": 240,
+        "success": 0.16666666666666666,
+        "collision": 0.016666666666666666,
+        "timeout": 0.8166666666666667,
+        "arrival": 15.05,
+        "n_success": 40
+      }
+    },
+    "RAW": {
+      "test": {
+        "n": 240,
+        "success": 0.975,
+        "collision": 0.0,
+        "timeout": 0.025,
+        "arrival": 14.136752136752136,
+        "n_success": 234
+      }
+    },
+    "ELL": {
+      "test": {
+        "n": 240,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 14.058333333333334,
+        "n_success": 240
+      }
+    }
+  }
+}

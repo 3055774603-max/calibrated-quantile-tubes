@@ -1,0 +1,459 @@
+{
+  "seed": 20261114,
+  "selected_level": 0.99,
+  "selected_scale": 1.4,
+  "arrival_cap": 17,
+  "scales": [
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8
+  ],
+  "scale_sweep": [
+    {
+      "scale": 1.0,
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 16.216666666666665,
+      "max_arrival": 17.0
+    },
+    {
+      "scale": 1.2,
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 16.716666666666665,
+      "max_arrival": 17.0
+    },
+    {
+      "scale": 1.4,
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 17.0,
+      "max_arrival": 17.0
+    },
+    {
+      "scale": 1.6,
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 17.016666666666666,
+      "max_arrival": 18.0
+    },
+    {
+      "scale": 1.8,
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 17.516666666666666,
+      "max_arrival": 18.0
+    }
+  ],
+  "horizon": 12,
+  "gate": 8,
+  "goal": 14,
+  "commit": 4,
+  "t_max": 18,
+  "offset": 2.2,
+  "side_clear": 1.3,
+  "cell_size_m": 0.45,
+  "wide_radius": 3.0,
+  "near_radius": 1.0,
+  "point_radius": 0.55,
+  "forecast_infeasible": {
+    "RAD": 10,
+    "RAW": 0,
+    "ELL": 0,
+    "CV": 0,
+    "WIDE": 126,
+    "NEAR": 0,
+    "REACT": 0
+  },
+  "quantile_samples": 5208,
+  "track_counts": {
+    "eth": 284,
+    "hotel": 123,
+    "zara01": 140,
+    "zara02": 188,
+    "students03": 315
+  },
+  "radii_lon": [
+    0.1031,
+    0.2137,
+    0.3108,
+    0.4396,
+    0.6376,
+    0.8464,
+    1.0343,
+    1.1823,
+    1.3023,
+    1.5187,
+    1.8909,
+    2.46
+  ],
+  "radii_lat": [
+    0.4123,
+    0.7414,
+    1.1045,
+    1.4701,
+    1.8931,
+    2.2911,
+    2.7136,
+    3.0849,
+    3.5996,
+    4.1033,
+    4.6781,
+    5.1925
+  ],
+  "radii_rad": [
+    0.4363,
+    0.8022,
+    1.2295,
+    1.6604,
+    2.1787,
+    2.7577,
+    3.3319,
+    3.7725,
+    4.3088,
+    5.0027,
+    5.5502,
+    6.2051
+  ],
+  "validation": {
+    "RAD": {
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 16.216666666666665,
+      "n_arrival": 60,
+      "mean_plan_time": 0.0015023666637716815
+    },
+    "RAW": {
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 16.216666666666665,
+      "n_arrival": 60,
+      "mean_plan_time": 0.0011728766645925741
+    },
+    "ELL": {
+      "n": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": 15.666666666666666,
+      "n_arrival": 60,
+      "mean_plan_time": 0.0011173650001486143
+    },
+    "CV": {
+      "n": 60,
+      "success_rate": 0.9,
+      "collision_rate": 0.1,
+      "timeout_rate": 0.0,
+      "mean_arrival": 15.018518518518519,
+      "n_arrival": 54,
+      "mean_plan_time": 0.0008682149976569539
+    },
+    "WIDE": {
+      "n": 60,
+      "success_rate": 0.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 1.0,
+      "mean_arrival": null,
+      "n_arrival": 0,
+      "mean_plan_time": 0.0011000883328961208
+    },
+    "NEAR": {
+      "n": 60,
+      "success_rate": 0.9833333333333333,
+      "collision_rate": 0.016666666666666666,
+      "timeout_rate": 0.0,
+      "mean_arrival": 15.661016949152541,
+      "n_arrival": 59,
+      "mean_plan_time": 0.0013232549972599372
+    },
+    "REACT": {
+      "n": 60,
+      "success_rate": 0.0,
+      "collision_rate": 1.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": null,
+      "n_arrival": 0,
+      "mean_plan_time": 0.00011056833463953807
+    }
+  },
+  "test": {
+    "RAD": {
+      "n": 240,
+      "success_rate": 0.9916666666666667,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.008333333333333333,
+      "mean_arrival": 16.95798319327731,
+      "n_arrival": 238,
+      "mean_plan_time": 0.009198355832753198
+    },
+    "RAW": {
+      "n": 240,
+      "success_rate": 0.9458333333333333,
+      "collision_rate": 0.05416666666666667,
+      "timeout_rate": 0.0,
+      "mean_arrival": 16.110132158590307,
+      "n_arrival": 227,
+      "mean_plan_time": 0.006842262917052722
+    },
+    "ELL": {
+      "n": 240,
+      "success_rate": 0.8875,
+      "collision_rate": 0.1125,
+      "timeout_rate": 0.0,
+      "mean_arrival": 15.55868544600939,
+      "n_arrival": 213,
+      "mean_plan_time": 0.007243082500159896
+    },
+    "CV": {
+      "n": 240,
+      "success_rate": 0.5916666666666667,
+      "collision_rate": 0.4083333333333333,
+      "timeout_rate": 0.0,
+      "mean_arrival": 15.028169014084508,
+      "n_arrival": 142,
+      "mean_plan_time": 0.006540898333696532
+    },
+    "WIDE": {
+      "n": 240,
+      "success_rate": 0.004166666666666667,
+      "collision_rate": 0.004166666666666667,
+      "timeout_rate": 0.9916666666666667,
+      "mean_arrival": 17.0,
+      "n_arrival": 1,
+      "mean_plan_time": 0.008196471665117618
+    },
+    "NEAR": {
+      "n": 240,
+      "success_rate": 0.8291666666666667,
+      "collision_rate": 0.17083333333333334,
+      "timeout_rate": 0.0,
+      "mean_arrival": 15.507537688442211,
+      "n_arrival": 199,
+      "mean_plan_time": 0.007890471249993425
+    },
+    "REACT": {
+      "n": 240,
+      "success_rate": 0.0,
+      "collision_rate": 1.0,
+      "timeout_rate": 0.0,
+      "mean_arrival": null,
+      "n_arrival": 0,
+      "mean_plan_time": 0.000527465833874885
+    }
+  },
+  "test_by_scene": {
+    "zara01": {
+      "RAD": {
+        "n": 80,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.0,
+        "mean_arrival": 17.0,
+        "n_arrival": 80,
+        "mean_plan_time": 0.009797993749816668
+      },
+      "RAW": {
+        "n": 80,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.0,
+        "mean_arrival": 16.0625,
+        "n_arrival": 80,
+        "mean_plan_time": 0.009199586249451386
+      },
+      "ELL": {
+        "n": 80,
+        "success_rate": 0.9875,
+        "collision_rate": 0.0125,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.569620253164556,
+        "n_arrival": 79,
+        "mean_plan_time": 0.009584492499561748
+      },
+      "CV": {
+        "n": 80,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.0,
+        "n_arrival": 60,
+        "mean_plan_time": 0.00843080750091758
+      },
+      "WIDE": {
+        "n": 80,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_arrival": null,
+        "n_arrival": 0,
+        "mean_plan_time": 0.009120517498013214
+      },
+      "NEAR": {
+        "n": 80,
+        "success_rate": 0.9,
+        "collision_rate": 0.1,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.51388888888889,
+        "n_arrival": 72,
+        "mean_plan_time": 0.007462547499380889
+      },
+      "REACT": {
+        "n": 80,
+        "success_rate": 0.0,
+        "collision_rate": 1.0,
+        "timeout_rate": 0.0,
+        "mean_arrival": null,
+        "n_arrival": 0,
+        "mean_plan_time": 0.0007974649990501348
+      }
+    },
+    "zara02": {
+      "RAD": {
+        "n": 80,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.0,
+        "mean_arrival": 16.95,
+        "n_arrival": 80,
+        "mean_plan_time": 0.007925831248940085
+      },
+      "RAW": {
+        "n": 80,
+        "success_rate": 0.95,
+        "collision_rate": 0.05,
+        "timeout_rate": 0.0,
+        "mean_arrival": 16.06578947368421,
+        "n_arrival": 76,
+        "mean_plan_time": 0.005912746251487988
+      },
+      "ELL": {
+        "n": 80,
+        "success_rate": 0.925,
+        "collision_rate": 0.075,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.527027027027026,
+        "n_arrival": 74,
+        "mean_plan_time": 0.006888920000710641
+      },
+      "CV": {
+        "n": 80,
+        "success_rate": 0.6625,
+        "collision_rate": 0.3375,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.056603773584905,
+        "n_arrival": 53,
+        "mean_plan_time": 0.006045111247658497
+      },
+      "WIDE": {
+        "n": 80,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_arrival": null,
+        "n_arrival": 0,
+        "mean_plan_time": 0.009016762497049058
+      },
+      "NEAR": {
+        "n": 80,
+        "success_rate": 0.875,
+        "collision_rate": 0.125,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.414285714285715,
+        "n_arrival": 70,
+        "mean_plan_time": 0.007282336249772925
+      },
+      "REACT": {
+        "n": 80,
+        "success_rate": 0.0,
+        "collision_rate": 1.0,
+        "timeout_rate": 0.0,
+        "mean_arrival": null,
+        "n_arrival": 0,
+        "mean_plan_time": 0.00048783125057525465
+      }
+    },
+    "students03": {
+      "RAD": {
+        "n": 80,
+        "success_rate": 0.975,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.025,
+        "mean_arrival": 16.923076923076923,
+        "n_arrival": 78,
+        "mean_plan_time": 0.00987124249950284
+      },
+      "RAW": {
+        "n": 80,
+        "success_rate": 0.8875,
+        "collision_rate": 0.1125,
+        "timeout_rate": 0.0,
+        "mean_arrival": 16.211267605633804,
+        "n_arrival": 71,
+        "mean_plan_time": 0.005414456250218791
+      },
+      "ELL": {
+        "n": 80,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.583333333333334,
+        "n_arrival": 60,
+        "mean_plan_time": 0.005255835000207298
+      },
+      "CV": {
+        "n": 80,
+        "success_rate": 0.3625,
+        "collision_rate": 0.6375,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.03448275862069,
+        "n_arrival": 29,
+        "mean_plan_time": 0.005146776252513518
+      },
+      "WIDE": {
+        "n": 80,
+        "success_rate": 0.0125,
+        "collision_rate": 0.0125,
+        "timeout_rate": 0.975,
+        "mean_arrival": 17.0,
+        "n_arrival": 1,
+        "mean_plan_time": 0.006452135000290582
+      },
+      "NEAR": {
+        "n": 80,
+        "success_rate": 0.7125,
+        "collision_rate": 0.2875,
+        "timeout_rate": 0.0,
+        "mean_arrival": 15.614035087719298,
+        "n_arrival": 57,
+        "mean_plan_time": 0.00892653000082646
+      },
+      "REACT": {
+        "n": 80,
+        "success_rate": 0.0,
+        "collision_rate": 1.0,
+        "timeout_rate": 0.0,
+        "mean_arrival": null,
+        "n_arrival": 0,
+        "mean_plan_time": 0.0002971012519992655
+      }
+    }
+  },
+  "n_val": 60,
+  "n_test": 240
+}

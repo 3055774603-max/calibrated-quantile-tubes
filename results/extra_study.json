@@ -1,0 +1,473 @@
+{
+  "hotel_prefix": {
+    "full": {
+      "RAD": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 17.0,
+        "n_success": 60
+      },
+      "ELL": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.666666666666666,
+        "n_success": 60
+      },
+      "NEAR": {
+        "n": 60,
+        "success": 0.9833333333333333,
+        "collision": 0.016666666666666666,
+        "timeout": 0.0,
+        "arrival": 15.661016949152541,
+        "n_success": 59
+      },
+      "CV": {
+        "n": 60,
+        "success": 0.9,
+        "collision": 0.1,
+        "timeout": 0.0,
+        "arrival": 15.018518518518519,
+        "n_success": 54
+      }
+    },
+    "prefix": {
+      "RAD": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 60
+      },
+      "ELL": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 60
+      },
+      "NEAR": {
+        "n": 60,
+        "success": 0.9833333333333333,
+        "collision": 0.016666666666666666,
+        "timeout": 0.0,
+        "arrival": 16.0,
+        "n_success": 59
+      },
+      "CV": {
+        "n": 60,
+        "success": 0.9,
+        "collision": 0.1,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 54
+      }
+    },
+    "commit2": {
+      "RAD": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 16.0,
+        "n_success": 60
+      },
+      "ELL": {
+        "n": 60,
+        "success": 0.9833333333333333,
+        "collision": 0.016666666666666666,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 59
+      },
+      "NEAR": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.7,
+        "n_success": 60
+      },
+      "CV": {
+        "n": 60,
+        "success": 0.9833333333333333,
+        "collision": 0.016666666666666666,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 59
+      }
+    },
+    "commit6": {
+      "RAD": {
+        "n": 60,
+        "success": 0.016666666666666666,
+        "collision": 0.0,
+        "timeout": 0.9833333333333333,
+        "arrival": 17.0,
+        "n_success": 1
+      },
+      "ELL": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 60
+      },
+      "NEAR": {
+        "n": 60,
+        "success": 1.0,
+        "collision": 0.0,
+        "timeout": 0.0,
+        "arrival": 15.7,
+        "n_success": 60
+      },
+      "CV": {
+        "n": 60,
+        "success": 0.9833333333333333,
+        "collision": 0.016666666666666666,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 59
+      }
+    }
+  },
+  "reproduce": {
+    "RAD": {
+      "n": 240,
+      "success": 0.9916666666666667,
+      "collision": 0.0,
+      "timeout": 0.008333333333333333,
+      "arrival": 16.95798319327731,
+      "n_success": 238
+    },
+    "ELL": {
+      "n": 240,
+      "success": 0.8875,
+      "collision": 0.1125,
+      "timeout": 0.0,
+      "arrival": 15.55868544600939,
+      "n_success": 213
+    }
+  },
+  "commit": {
+    "2": {
+      "RAD": {
+        "n": 240,
+        "success": 0.9583333333333334,
+        "collision": 0.041666666666666664,
+        "timeout": 0.0,
+        "arrival": 15.982608695652173,
+        "n_success": 230
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.9166666666666666,
+        "collision": 0.08333333333333333,
+        "timeout": 0.0,
+        "arrival": 15.004545454545454,
+        "n_success": 220
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.9583333333333334,
+        "collision": 0.041666666666666664,
+        "timeout": 0.0,
+        "arrival": 15.504347826086956,
+        "n_success": 230
+      },
+      "CV": {
+        "n": 240,
+        "success": 0.8791666666666667,
+        "collision": 0.12083333333333333,
+        "timeout": 0.0,
+        "arrival": 15.0,
+        "n_success": 211
+      }
+    },
+    "4": {
+      "RAD": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.0,
+        "timeout": 0.008333333333333333,
+        "arrival": 16.95798319327731,
+        "n_success": 238
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.8875,
+        "collision": 0.1125,
+        "timeout": 0.0,
+        "arrival": 15.55868544600939,
+        "n_success": 213
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.8291666666666667,
+        "collision": 0.17083333333333334,
+        "timeout": 0.0,
+        "arrival": 15.507537688442211,
+        "n_success": 199
+      },
+      "CV": {
+        "n": 240,
+        "success": 0.5916666666666667,
+        "collision": 0.4083333333333333,
+        "timeout": 0.0,
+        "arrival": 15.028169014084508,
+        "n_success": 142
+      }
+    },
+    "6": {
+      "RAD": {
+        "n": 240,
+        "success": 0.125,
+        "collision": 0.0,
+        "timeout": 0.875,
+        "arrival": 17.6,
+        "n_success": 30
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.9875,
+        "collision": 0.0125,
+        "timeout": 0.0,
+        "arrival": 15.071729957805907,
+        "n_success": 237
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.9666666666666667,
+        "collision": 0.03333333333333333,
+        "timeout": 0.0,
+        "arrival": 15.52155172413793,
+        "n_success": 232
+      },
+      "CV": {
+        "n": 240,
+        "success": 0.8875,
+        "collision": 0.1125,
+        "timeout": 0.0,
+        "arrival": 15.004694835680752,
+        "n_success": 213
+      }
+    }
+  },
+  "gate": {
+    "6": {
+      "RAD": {
+        "n": 240,
+        "success": 0.9125,
+        "collision": 0.0,
+        "timeout": 0.0875,
+        "arrival": 16.89041095890411,
+        "n_success": 219
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.9541666666666667,
+        "collision": 0.04583333333333333,
+        "timeout": 0.0,
+        "arrival": 15.008733624454148,
+        "n_success": 229
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.9791666666666666,
+        "collision": 0.020833333333333332,
+        "timeout": 0.0,
+        "arrival": 15.574468085106384,
+        "n_success": 235
+      },
+      "CV": {
+        "n": 240,
+        "success": 0.8875,
+        "collision": 0.1125,
+        "timeout": 0.0,
+        "arrival": 15.004694835680752,
+        "n_success": 213
+      }
+    },
+    "8": {
+      "RAD": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.0,
+        "timeout": 0.008333333333333333,
+        "arrival": 16.95798319327731,
+        "n_success": 238
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.8875,
+        "collision": 0.1125,
+        "timeout": 0.0,
+        "arrival": 15.55868544600939,
+        "n_success": 213
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.8291666666666667,
+        "collision": 0.17083333333333334,
+        "timeout": 0.0,
+        "arrival": 15.507537688442211,
+        "n_success": 199
+      },
+      "CV": {
+        "n": 240,
+        "success": 0.5916666666666667,
+        "collision": 0.4083333333333333,
+        "timeout": 0.0,
+        "arrival": 15.028169014084508,
+        "n_success": 142
+      }
+    },
+    "10": {
+      "RAD": {
+        "n": 240,
+        "success": 0.9375,
+        "collision": 0.0,
+        "timeout": 0.0625,
+        "arrival": 16.88888888888889,
+        "n_success": 225
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.9416666666666667,
+        "collision": 0.058333333333333334,
+        "timeout": 0.0,
+        "arrival": 15.004424778761061,
+        "n_success": 226
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.9791666666666666,
+        "collision": 0.020833333333333332,
+        "timeout": 0.0,
+        "arrival": 15.565957446808511,
+        "n_success": 235
+      },
+      "CV": {
+        "n": 240,
+        "success": 0.8625,
+        "collision": 0.1375,
+        "timeout": 0.0,
+        "arrival": 15.004830917874395,
+        "n_success": 207
+      }
+    }
+  },
+  "offset": {
+    "1.8": {
+      "n": 240,
+      "RAD": {
+        "n": 240,
+        "success": 0.9875,
+        "collision": 0.0,
+        "timeout": 0.0125,
+        "arrival": 16.9789029535865,
+        "n_success": 237
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.8708333333333333,
+        "collision": 0.12916666666666668,
+        "timeout": 0.0,
+        "arrival": 15.526315789473685,
+        "n_success": 209
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.8125,
+        "collision": 0.1875,
+        "timeout": 0.0,
+        "arrival": 15.451282051282051,
+        "n_success": 195
+      },
+      "WIDE": {
+        "n": 240,
+        "success": 0.0,
+        "collision": 0.0,
+        "timeout": 1.0,
+        "arrival": null,
+        "n_success": 0
+      }
+    },
+    "2.2": {
+      "n": 240,
+      "RAD": {
+        "n": 240,
+        "success": 0.9916666666666667,
+        "collision": 0.0,
+        "timeout": 0.008333333333333333,
+        "arrival": 16.95798319327731,
+        "n_success": 238
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.8875,
+        "collision": 0.1125,
+        "timeout": 0.0,
+        "arrival": 15.55868544600939,
+        "n_success": 213
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.8291666666666667,
+        "collision": 0.17083333333333334,
+        "timeout": 0.0,
+        "arrival": 15.507537688442211,
+        "n_success": 199
+      },
+      "WIDE": {
+        "n": 240,
+        "success": 0.004166666666666667,
+        "collision": 0.004166666666666667,
+        "timeout": 0.9916666666666667,
+        "arrival": 17.0,
+        "n_success": 1
+      }
+    },
+    "2.6": {
+      "n": 240,
+      "RAD": {
+        "n": 240,
+        "success": 0.9666666666666667,
+        "collision": 0.029166666666666667,
+        "timeout": 0.004166666666666667,
+        "arrival": 17.00862068965517,
+        "n_success": 232
+      },
+      "ELL": {
+        "n": 240,
+        "success": 0.8666666666666667,
+        "collision": 0.13333333333333333,
+        "timeout": 0.0,
+        "arrival": 15.557692307692308,
+        "n_success": 208
+      },
+      "NEAR": {
+        "n": 240,
+        "success": 0.8333333333333334,
+        "collision": 0.16666666666666666,
+        "timeout": 0.0,
+        "arrival": 15.51,
+        "n_success": 200
+      },
+      "WIDE": {
+        "n": 240,
+        "success": 0.008333333333333333,
+        "collision": 0.004166666666666667,
+        "timeout": 0.9875,
+        "arrival": 16.0,
+        "n_success": 2
+      }
+    }
+  }
+}
