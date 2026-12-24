@@ -13,8 +13,15 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, Rectangle
 import numpy as np
+
+_INSTALLED_FONTS = {f.name for f in font_manager.fontManager.ttflist}
+SANS_FONT = next(
+    (name for name in ("Arial", "Liberation Sans", "DejaVu Sans") if name in _INSTALLED_FONTS),
+    "DejaVu Sans",
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures"
@@ -31,7 +38,7 @@ SCENE, EPISODE = "zara02", 42
 
 def style():
     plt.rcParams.update({
-        "font.family": "Arial",
+        "font.family": SANS_FONT,
         "font.size": 7,
         "axes.labelsize": 7.5,
         "xtick.labelsize": 6.8,

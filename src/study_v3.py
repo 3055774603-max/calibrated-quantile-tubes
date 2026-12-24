@@ -2,12 +2,14 @@
 
 1. Commit-aware calibration: the Hotel rule re-selects the expansion for every commit length.
 2. Calibration coverage of the lead-time radii on every scene.
-3. Observation noise on the positions the predictors read.
+3. Observation noise on the positions the predictors read (including expanded ellipse, α = 1.8).
 4. Independent test replicates at fresh seeds.
+5. Per-episode outcomes and exact McNemar tests at the design point (commit 4, level 0.99).
 """
 
 import importlib.util
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -107,6 +109,22 @@ def slim(res):
     return {k: v for k, v in res.items() if k != "outcomes"}
 
 
+def exact_mcnemar(a, b):
+    """Exact two-sided McNemar test (exact binomial test on discordant pairs, p = 0.5).
+
+    Uses math.comb only (no SciPy dependency). Returns (only_a, only_b, p), where
+    only_a counts paired outcomes (1, 0) and only_b counts (0, 1).
+    """
+    b01 = sum(1 for x, y in zip(a, b) if x == 1 and y == 0)
+    b10 = sum(1 for x, y in zip(a, b) if x == 0 and y == 1)
+    n = b01 + b10
+    if n == 0:
+        return b01, b10, 1.0
+    k = min(b01, b10)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n)
+    return b01, b10, min(1.0, 2 * tail)
+
+
 def choose(hotel, kind, model, commit):
     sweep = {}
     for a in GRID:
@@ -185,9 +203,13 @@ def main():
 
     if stage in ("all", "noise"):
         noise = {}
+        # Noise positions nz are drawn once per sigma from the same seed and shared by all methods.
+        # ELLX is the expanded ellipse at the design-point factor α = 1.8 (Table 7 caption).
+        noise_scales = {"RAD": 1.4, "ELLX": 1.8, "RAW": 1.0, "ELL": 1.0, "NEAR": 1.0, "CV": 1.0}
         for sigma in (0.0, 0.05, 0.10, 0.20):
             nz = None if sigma == 0.0 else make_noise(pooled, sigma, e.SEED + 500)
-            noise[str(sigma)] = {kind: slim(score(pooled, kind, model, 1.4 if kind == "RAD" else 1.0, 4, nz)) for kind in KINDS}
+            noise[str(sigma)] = {kind: slim(score(pooled, kind, model, noise_scales[kind], 4, nz))
+                                 for kind in ("RAD", "ELLX", "RAW", "ELL", "NEAR", "CV")}
             print("NOISE", sigma, {k: round(v["success"], 3) for k, v in noise[str(sigma)].items()}, flush=True)
         report["noise"] = noise
 
@@ -201,6 +223,28 @@ def main():
             reps.append(row)
             print("REP", r, {k: round(v["success"], 3) for k, v in row.items()}, flush=True)
         report["replicate"] = reps
+
+    if stage in ("all", "paired"):
+        paired_specs = (("RAD", 1.4), ("ELLX", 1.8), ("ELL", 1.0), ("RAW", 1.0), ("NEAR", 1.0), ("CV", 1.0))
+        outcomes, arrivals = {}, {}
+        for kind, scale in paired_specs:
+            rolls = [rollout(sc, kind, model, scale, 4, 18, None) for sc in pooled]
+            outcomes[kind] = [int(r[0]) for r in rolls]
+            arrivals[kind] = [float(r[3]) if r[0] == 1 else None for r in rolls]
+        mcnemar = {}
+        for kind in ("ELLX", "ELL", "RAW", "NEAR", "CV"):
+            b01, b10, p = exact_mcnemar(outcomes["RAD"], outcomes[kind])
+            mcnemar[kind] = {"only_rad": b01, "only_method": b10, "n_discordant": b01 + b10, "p": p}
+        report["paired_test"] = {
+            "n": len(pooled),
+            "level": LEVEL,
+            "commit": 4,
+            "scales": {kind: scale for kind, scale in paired_specs},
+            "outcomes": outcomes,
+            "arrivals": arrivals,
+            "mcnemar": mcnemar,
+        }
+        print("PAIRED", {k: (v["only_rad"], v["only_method"], round(v["p"], 4)) for k, v in mcnemar.items()}, flush=True)
 
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("wrote", path, flush=True)

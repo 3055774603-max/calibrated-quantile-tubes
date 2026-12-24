@@ -61,7 +61,7 @@ def fig11_collision_commit():
         ("ELLX", "Expanded ellipse", C["ELLX"], "D"),
         ("ELL", "Ellipse", C["ELL"], "^"),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(W, 1.85))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.75))
     for ax, key, ylab, tag, ymax in (
         (axes[0], "collision", "Collision (%)", "a", 11.9),
         (axes[1], "timeout", "Timeout (%)", "b", 3.8),
@@ -85,7 +85,7 @@ def fig11_collision_commit():
 def fig14_arrival_schematic():
     """Schematic of the arrival-time shift experiment: step of crossing vs step of robot."""
     rows = [(-3, 2, "Early, shift \u22123"), (0, 1, "Design point, shift 0"), (3, 0, "Late, shift +3")]
-    fig, ax = plt.subplots(figsize=(W, 1.55))
+    fig, ax = plt.subplots(figsize=(6.6, 2.09))
     for shift, y, label in rows:
         ax.plot([-0.4, 18.4], [y, y], color="#D9D9D9", lw=0.8, zorder=0)
         ax.plot(8, y, "s", color=C["RAD"], ms=5.6, zorder=3)
@@ -116,7 +116,7 @@ def fig15_arrival_results():
         ("ELL", "Ellipse", C["ELL"], "^", "-", False),
         ("RAW", "Unexpanded tube", C["RAW"], "s", "-", False),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(W, 1.9))
+    fig, axes = plt.subplots(1, 2, figsize=(7.22, 3.05))
     for ax, key, ylab, tag, ylim in (
         (axes[0], "success", "Test success (%)", "a", (-6, 105)),
         (axes[1], "collision", "Collision (%)", "b", (-0.4, 12.4)),

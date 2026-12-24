@@ -95,15 +95,21 @@ python src/study_extra.py         # longest-clear-prefix rule, commit, gate and 
 python src/study_arrival.py       # arrival-time shifts: results/arrival_study.json
 ```
 
-`src/study_v3.py` also accepts individual stage names (`check`, `cac`, `coverage`, `noise`, `replicate`).
+`src/study_v3.py` also accepts individual stage names (`check`, `cac`, `coverage`, `noise`, `replicate`, `paired`). `study_v3.py` never modifies `runs.csv` or `summary.json`. In `results/study_v3.json`:
+- `noise` includes the expanded ellipse (`ELLX`, α = 1.8) alongside the other methods at all four noise levels (`91.2%` success and `8.8%` collision at σ = 0.2).
+- `paired_test` (also computed by `python src/study_v3.py paired`) stores the 240 per-episode `outcomes` and `arrivals` of `RAD` (α = 1.4) and its five rivals (`ELLX` at α = 1.8; `ELL`, `RAW`, `NEAR`, `CV` at α = 1.0) at commit length 4 and level 0.99, together with exact two-sided McNemar results (`only_rad`, `only_method`, `n_discordant`, `p`) computed by `exact_mcnemar()` in `src/study_v3.py` (exact binomial test on discordant pairs via `math.comb`).
 
 ### Regenerate the figures
+
+Run the ablation scripts above (at least `study_v3.py all` or `study_v3.py noise` followed by `study_v3.py paired`) before drawing, so that `results/study_v3.json` contains the `noise` `ELLX` entries and `paired_test` outcomes read by `draw_v3.py`:
 
 ```bash
 python src/draw_v3.py          # Figures 1, 2, 3, 5, 6, 8, 9, 10, 12, 13, 16, 17, 18
 python src/draw_trajectory.py  # Figure 4
 python src/draw_extra.py       # Figures 7, 11, 14, 15
 ```
+
+`fig_paired()` computes all five McNemar statistics dynamically from `study_v3.json` (`paired_test.outcomes`) rather than using hard-coded values. Figures are drawn at 600 dpi; on systems without Microsoft Arial the scripts fall back automatically to Liberation Sans or DejaVu Sans (including mathtext) to avoid font warnings.
 
 ### Regenerate the episode lists
 
@@ -117,7 +123,7 @@ python src/export_episodes.py
 calibrated-quantile-tubes/
 ├── src/
 │   ├── run_experiment.py        # quantile fit, Hotel calibration rule, rollouts, main test
-│   ├── study_v3.py              # commit-aware calibration, coverage, noise, further draws
+│   ├── study_v3.py              # commit-aware calibration, coverage, noise, replicates, exact McNemar
 │   ├── study_v3_geometry.py     # gate / side-lane offset shifts
 │   ├── study_extra.py           # prefix rule, commit, gate, offset baselines
 │   ├── study_arrival.py         # arrival-time shift experiments
@@ -147,6 +153,10 @@ calibrated-quantile-tubes/
 - Fixed parameters: 0.45 m cells, horizon 12, gate cell 8, goal cell 14, commit 4, deadline 18 steps, side-lane offset 2.2 cells, quantile level 0.99, expansion 1.4 (re-solved where stated).
 - The stochastic elements are seeded (`numpy.random.default_rng`), so the episode lists and all reported numbers are deterministic.
 - Code: Python 3.12; dependencies are `numpy` and `matplotlib` only. Tested with `numpy 2.4.4` and `matplotlib 3.10.9`.
+
+## Acknowledgments
+
+The author thanks Prof. Zhijun Guo from the School of Information Engineering, Nanchang University, for helpful comments on the manuscript.
 
 ## Citation
 

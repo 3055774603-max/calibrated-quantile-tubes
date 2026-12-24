@@ -8,8 +8,17 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
 import numpy as np
+
+# Pick the first available sans-serif family so Windows keeps Arial while Linux/macOS
+# containers without Microsoft fonts fall back cleanly (also for mathtext).
+_INSTALLED_FONTS = {f.name for f in font_manager.fontManager.ttflist}
+SANS_FONT = next(
+    (name for name in ("Arial", "Liberation Sans", "DejaVu Sans") if name in _INSTALLED_FONTS),
+    "DejaVu Sans",
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures"
@@ -52,7 +61,7 @@ SCENE_COLOR = {"eth": INK, "hotel": MUTE, "zara01": "#44AA99", "zara02": "#DDAA3
 
 def style():
     plt.rcParams.update({
-        "font.family": "Arial",
+        "font.family": SANS_FONT,
         "font.size": 7,
         "axes.labelsize": 7.5,
         "axes.titlesize": 7.5,
@@ -77,8 +86,8 @@ def style():
         "axes.spines.top": False,
         "axes.spines.right": False,
         "mathtext.fontset": "custom",
-        "mathtext.rm": "Arial",
-        "mathtext.it": "Arial:italic",
+        "mathtext.rm": SANS_FONT,
+        "mathtext.it": f"{SANS_FONT}:italic",
         "savefig.dpi": 600,
     })
 
@@ -130,7 +139,7 @@ def fig_radii():
     lat = np.maximum(0.55, np.array(SUMMARY["radii_lat"]))
     raw = np.maximum(0.55, rad)
     exp = np.maximum(0.55, 1.4 * rad)
-    fig, ax = plt.subplots(figsize=(W, 2.25))
+    fig, ax = plt.subplots(figsize=(5.53, 2.24))
     ax.axvspan(0.6, 4.4, color="#F2F2F2", lw=0, zorder=0)
     ax.text(2.5, 8.55, "four-cell commit", ha="center", va="top", fontsize=6.3, color=MUTE)
     ax.fill_between(k, raw, exp, color=C["RAD"], alpha=0.12, lw=0)
@@ -166,7 +175,7 @@ def fig_radii():
 
 # Fig. 2
 def fig_geometry():
-    fig, ax = plt.subplots(figsize=(W, 2.75))
+    fig, ax = plt.subplots(figsize=(4.73, 3.72))
     for x in range(2, 14):
         ax.add_patch(Rectangle((x - 0.5, -0.5), 1, 1, fc="#F4F4F4", ec="#CFCFCF", lw=0.5, zorder=1))
     ax.add_patch(Rectangle((1.5, 1.7), 12, 1.0, fc="#FBEDE5", ec="none", zorder=0))
@@ -209,7 +218,7 @@ def fig_geometry():
 def fig_hotel_sweep():
     grid_a = [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8]
     tone = {"2": "#88CCEE", "4": C["RAD"], "6": "#332288"}
-    fig, axes = plt.subplots(1, 2, figsize=(W, 1.85))
+    fig, axes = plt.subplots(1, 2, figsize=(6.45, 1.79))
     for commit in ("2", "4", "6"):
         sweep = V3["cac"][commit]["RAD"]["hotel"]
         pick = V3["cac"][commit]["RAD"]["pick"]
@@ -240,25 +249,37 @@ def fig_hotel_sweep():
 
 # Fig. 4
 def fig_success(rows):
-    methods = ["RAD", "RAW", "ELL", "NEAR", "CV"]
-    fig, ax = plt.subplots(figsize=(W, 2.2))
-    offsets = np.linspace(0.26, -0.26, len(methods))
-    for j, scene in enumerate(SCENES):
-        if j % 2 == 0:
-            ax.axhspan(-j - 0.45, -j + 0.45, color="#F7F7F7", lw=0, zorder=0)
-        for off, method in zip(offsets, methods):
-            part = [r["success"] for r in rows if r["method"] == method and r["scene"] == scene]
-            p, lo, hi = wilson(sum(part), len(part))
-            y = -j + off
-            ax.plot([lo, hi], [y, y], color=C[method], lw=1.0, solid_capstyle="round", zorder=2)
-            ax.plot(p, y, MARK[method], color=C[method], ms=3.8, mec="white", mew=0.4, zorder=3)
-    ax.set_yticks([0, -1, -2])
-    ax.set_yticklabels([SCENE_NAME[s] for s in SCENES])
-    ax.set_xlim(20, 101)
-    ax.set_xlabel("Success with Wilson 95% interval (%)")
-    grid(ax, "x")
-    handles = [plt.Line2D([0], [0], color=C[m], marker=MARK[m], lw=1.0, ms=3.8, label=NAME[m]) for m in methods]
-    ax.legend(handles=handles, ncol=3, loc="upper center", bbox_to_anchor=(0.42, -0.2))
+    methods = ["RAD", "ELLX", "RAW", "ELL", "NEAR", "CV"]
+    fig, ax = plt.subplots(figsize=(6.56, 2.86))
+    x = np.arange(len(SCENES))
+    step = 0.13
+    width = 0.115
+    offsets = (np.arange(len(methods)) - (len(methods) - 1) / 2) * step
+    for m, off in zip(methods, offsets):
+        xs, hs, los, his = [], [], [], []
+        for xi, scene in enumerate(SCENES):
+            if m == "ELLX":
+                sc = V3["cac"]["4"]["ELLX"]["scene"][scene]
+                k, n = sc["n_success"], sc["n"]
+            else:
+                part = [r["success"] for r in rows if r["method"] == m and r["scene"] == scene]
+                k, n = sum(part), len(part)
+            p, lo, hi = wilson(k, n)
+            xs.append(x[xi] + off)
+            hs.append(p)
+            los.append(p - lo)
+            his.append(hi - p)
+        ax.bar(xs, hs, width=width, color=C[m], lw=0, zorder=2, label=NAME[m])
+        ax.errorbar(xs, hs, yerr=[los, his], fmt="none", ecolor=INK,
+                    elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=3)
+    ax.set_xticks(x)
+    ax.set_xticklabels(["Zara01", "Zara02", "Students03"])
+    ax.set_xlabel("Test scene, 80 episodes each")
+    ax.set_ylabel("Success (%)")
+    ax.set_ylim(0, 110)
+    grid(ax)
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18), fontsize=6.2,
+              columnspacing=1.4, handlelength=1.2)
     save(fig, "fig08_success.png")
 
 
@@ -292,29 +313,43 @@ def fig_outcomes(rows):
     save(fig, "outcomes.png")
 
 
-# Fig. 6
+# Fig. 6 (paired comparisons, Fig. 5 in the manuscript)
 def fig_paired():
-    labels = ["Ellipse", "Unexpanded tube", "Radius 1", "Point"]
-    keys = ["ELL", "RAW", "NEAR", "CV"]
-    only = [26, 13, 41, 96]
-    other = [1, 2, 2, 0]
-    pvals = [r"$4.17\times10^{-7}$", r"$7.39\times10^{-3}$", r"$2.15\times10^{-10}$", r"$2.52\times10^{-29}$"]
-    fig, ax = plt.subplots(figsize=(W, 1.75))
+    from study_v3 import exact_mcnemar
+
+    pt = V3.get("paired_test")
+    if pt is None:
+        raise SystemExit("paired_test missing from results/study_v3.json; run python src/study_v3.py paired first")
+    outcomes = pt["outcomes"]
+    keys = ["ELLX", "ELL", "RAW", "NEAR", "CV"]
+    labels = [NAME[k] for k in keys]
+    only, other, pvals = [], [], []
+    for k in keys:
+        # only_rad (RAD=1, method=0) goes on the right bars; only_method on the left grey bars
+        b01, b10, p = exact_mcnemar(outcomes["RAD"], outcomes[k])
+        only.append(b01)
+        other.append(b10)
+        if p >= 0.01:
+            pvals.append(f"{p:.2f}")
+        else:
+            mant, exp = f"{p:.2e}".split("e")
+            pvals.append(rf"${mant}\times10^{{{int(exp)}}}$")
+    fig, ax = plt.subplots(figsize=(6.67, 2.34))
     y = -np.arange(len(labels))
-    ax.barh(y, only, color=[C[k] for k in keys], height=0.6)
-    ax.barh(y, [-v for v in other], color="#BDBDBD", height=0.6)
+    height = 0.6
+    ax.barh(y, only, color=[C[k] for k in keys], height=height, zorder=2, lw=0)
+    ax.barh(y, [-v for v in other], color="#BDBDBD", height=height, zorder=2, lw=0)
     for yy, a, b, p in zip(y, only, other, pvals):
-        ax.text(a + 1.5, yy, f"{a}", va="center", fontsize=6.4, color=INK)
-        ax.text(-b - 1.5, yy, f"{b}", va="center", ha="right", fontsize=6.4, color=MUTE)
-        ax.text(146, yy, p, va="center", ha="right", fontsize=6.2, color=INK)
-    ax.text(146, 0.62, "exact McNemar p", ha="right", va="bottom", fontsize=6.0, color=MUTE)
-    ax.text(-1.5, 0.62, "rival only", ha="right", va="bottom", fontsize=6.0, color=MUTE)
-    ax.text(1.5, 0.62, "expanded tube only", ha="left", va="bottom", fontsize=6.0, color=MUTE)
-    ax.axvline(0, color=INK, lw=0.6)
+        ax.text(a + 1.2, yy, f"{a}", va="center", ha="left", fontsize=6.4, color=INK)
+        ax.text(-b - 1.2, yy, f"{b}", va="center", ha="right", fontsize=6.4, color=MUTE)
+        ax.text(122, yy, p, va="center", ha="right", fontsize=6.2, color=MUTE)
+    ax.text(-5.5, 0.78, "rival only", ha="right", va="bottom", fontsize=6.0, color=MUTE)
+    ax.text(2.0, 0.78, "expanded tube only", ha="left", va="bottom", fontsize=6.0, color=MUTE)
+    ax.axvline(0, color=INK, lw=0.6, zorder=3)
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
-    ax.set_xlim(-14, 147)
-    ax.set_ylim(-3.5, 0.95)
+    ax.set_xlim(-8, 124)
+    ax.set_ylim(-4.6, 0.9)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("Discordant episodes (of 240)")
     ax.spines["left"].set_visible(False)
@@ -355,10 +390,15 @@ def fig_gap(rows):
 
 # Fig. 8
 def fig_cdf(rows):
-    fig, ax = plt.subplots(figsize=(W, 1.95))
-    for method in ("RAD", "RAW", "ELL", "NEAR", "CV"):
-        vals = sorted(float(r["arrival"]) for r in rows if r["method"] == method and r["arrival"] != "")
-        n_all = len([r for r in rows if r["method"] == method])
+    fig, ax = plt.subplots(figsize=(6.56, 1.99))
+    for method in ("RAD", "ELLX", "RAW", "ELL", "NEAR", "CV"):
+        if method == "ELLX":
+            arrivals = V3["paired_test"]["arrivals"]["ELLX"]
+            vals = sorted(float(a) for a in arrivals if a is not None)
+            n_all = len(arrivals)
+        else:
+            vals = sorted(float(r["arrival"]) for r in rows if r["method"] == method and r["arrival"] != "")
+            n_all = len([r for r in rows if r["method"] == method])
         xs = [13.5] + vals + [18.5]
         ys = [0] + list(np.arange(1, len(vals) + 1) / n_all * 100) + [len(vals) / n_all * 100]
         ax.step(xs, ys, where="post", color=C[method], lw=1.2 if method == "RAD" else 0.9, label=NAME[method])
@@ -380,7 +420,7 @@ def fig_prefix():
     methods = ["RAD", "RAW", "ELL", "NEAR", "CV"]
     full = {m: SUMMARY_TEST[m] for m in methods}
     pre = {m: pct(PREFIX["pooled"][m]["success"]) for m in methods}
-    fig, ax = plt.subplots(figsize=(W, 1.75))
+    fig, ax = plt.subplots(figsize=(6.67, 1.80))
     y = -np.arange(len(methods))
     for yy, m in zip(y, methods):
         ax.plot([pre[m], full[m]], [yy, yy], color="#C8C8C8", lw=1.6, zorder=1)
@@ -410,7 +450,7 @@ def series(ax, xs, ys, method, label=None, ls="-", hollow=False):
 # Fig. 10
 def fig_commit():
     xs = [2, 4, 6]
-    fig, ax = plt.subplots(figsize=(W, 1.9))
+    fig, ax = plt.subplots(figsize=(6.56, 1.90))
     frozen = [pct(EXTRA["commit"][str(c)]["RAD"]["success"]) for c in xs]
     series(ax, xs, frozen, "RAD", "Expanded tube, frozen α = 1.4", ls=(0, (3, 2)), hollow=True)
     series(ax, xs, [pct(V3["cac"][str(c)]["RAD"]["test"]["success"]) for c in xs], "RAD", "Expanded tube, re-calibrated")
@@ -434,7 +474,7 @@ def fig_commit():
 
 
 def fig_geometry_shift(key, values, frozen_key, xlabel, name):
-    fig, ax = plt.subplots(figsize=(W, 1.9))
+    fig, ax = plt.subplots(figsize=(6.56, 1.90))
     xs = [float(v) for v in values]
     geo = V3["geometry"][key]
     frozen = [pct(EXTRA[frozen_key][v]["RAD"]["success"]) for v in values]
@@ -463,7 +503,7 @@ def fig_geometry_shift(key, values, frozen_key, xlabel, name):
 def fig_replicate():
     methods = ["RAD", "RAW", "ELL", "NEAR", "CV"]
     reps = V3["replicate"]
-    fig, ax = plt.subplots(figsize=(W, 1.85))
+    fig, ax = plt.subplots(figsize=(6.56, 1.85))
     rng = np.random.default_rng(3)
     for i, m in enumerate(methods):
         vals = np.array([pct(r[m]["success"]) for r in reps])
@@ -492,8 +532,8 @@ def fig_replicate():
 def fig_noise():
     sig = ["0.0", "0.05", "0.1", "0.2"]
     xs = [float(s) for s in sig]
-    fig, axes = plt.subplots(1, 2, figsize=(W, 1.85))
-    for m in ("RAD", "RAW", "ELL", "NEAR", "CV"):
+    fig, axes = plt.subplots(1, 2, figsize=(6.45, 1.82))
+    for m in ("RAD", "ELLX", "RAW", "ELL", "NEAR", "CV"):
         series(axes[0], xs, [pct(V3["noise"][s][m]["success"]) for s in sig], m)
         series(axes[1], xs, [pct(V3["noise"][s][m]["collision"]) for s in sig], m)
     axes[0].set_ylabel("Test success (%)")
@@ -515,7 +555,7 @@ def fig_noise():
 # Fig. 15
 def fig_coverage():
     k = np.arange(1, 13)
-    fig, axes = plt.subplots(1, 2, figsize=(W, 1.95), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.45, 1.92), sharey=True)
     for name in ("eth", "hotel", "zara01", "zara02", "students03"):
         cov = V3["coverage"][name]
         lw = 1.3 if name == "students03" else 1.0
