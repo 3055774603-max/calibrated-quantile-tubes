@@ -11,6 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.transforms import Bbox
 import numpy as np
 
 import draw_v3 as dv
@@ -26,17 +27,30 @@ def fig07_unreachable():
     methods = ["RAD", "WIDE"]
     labels = ["Expanded tube", "Radius 3"]
     vals = [dv.SUMMARY["forecast_infeasible"][m] for m in methods]
-    fig, ax = plt.subplots(figsize=(W, 1.55))
+    # Wide single-row layout matching Figure 7 in the manuscript (axes ~5.04 x 1.48 in).
+    fig, ax = plt.subplots(figsize=(6.5, 1.92))
     ax.bar([0, 1], vals, width=0.55, color=[C[m] for m in methods], zorder=3)
     for x, v in enumerate(vals):
         ax.text(x, v + 2.5, str(v), ha="center", fontsize=6.5, color=INK)
     ax.set_xticks([0, 1])
     ax.set_xticklabels(labels)
-    ax.set_ylabel("Forecast-unreachable episodes")
+    ax.set_ylabel("Forecast-unreachable episodes", labelpad=7.0)
     ax.set_ylim(0, 150)
     ax.set_yticks(range(0, 151, 25))
     dv.grid(ax)
-    dv.save(fig, "fig07_unreachable.png")
+    # Explicit union bbox with the y-axis label extent prevents the top of a long ylabel
+    # from being clipped by bbox_inches="tight" on short single-row figures.
+    dpi = 600
+    fig.set_dpi(dpi)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    tight = fig.get_tightbbox(renderer)
+    yl = ax.yaxis.label.get_window_extent(renderer)
+    yl_box = Bbox.from_bounds(yl.x0 / dpi, yl.y0 / dpi, yl.width / dpi, yl.height / dpi)
+    save_box = Bbox.union([tight, yl_box]).padded(0.07)
+    dv.OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(dv.OUT / "fig07_unreachable.png", dpi=dpi, bbox_inches=save_box, facecolor="white", format="png")
+    plt.close(fig)
 
 
 def fig11_collision_commit():
