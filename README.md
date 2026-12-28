@@ -3,9 +3,8 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--2511--9118-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0001-2511-9118)
-![TechRxiv](https://img.shields.io/badge/TechRxiv-preprint%20DOI%20pending-orange)
 
-Official code, generated episode lists and result logs for the manuscript **"Calibrated Lead-Time Quantile Tubes for Committed Mobile-Robot Motion Through Pedestrian Crossings"** by Hongwei Lu.
+Official code, generated episode lists and result logs for the manuscript **"Calibrated Lead-Time Quantile Tubes for Committed Mobile-Robot Motion Through Pedestrian Crossings"** by Hongwei Lu and Chuhan Wu.
 
 ## Overview
 
@@ -32,6 +31,17 @@ Design-point test on the 240 held-out UCY episodes (80 Zara01, 80 Zara02, 80 Stu
 | Current cell | 0.0 | 100.0 | 0.0 | — | 0.53 |
 
 Exact McNemar tests on paired outcomes (expanded tube vs rival): expanded ellipse 2 vs 1 (p = 1); ellipse 26 vs 1 (p = 4.17 × 10⁻⁷); unexpanded tube 13 vs 2 (p = 7.39 × 10⁻³); radius 1 cell 41 vs 2 (p = 2.15 × 10⁻¹⁰); point predictor 96 vs 0 (p = 2.52 × 10⁻²⁹).
+
+### Predictor generalization check (Table 8 and Figure 19)
+
+The pipeline was also run with a quadratic (constant-acceleration) point forecast fitted over the last four positions, instead of the constant-velocity forecast, with the expansion factor selected afresh on Hotel validation episodes (level 0.99, commit 4):
+
+| Point forecast | Radial tube α* → success | Expanded ellipse α* → success | Unexpanded ellipse (α = 1) |
+|---|---:|---:|---:|
+| Constant velocity (Table 1) | 1.4 → 99.2% | 1.8 → 98.8% | 88.8% |
+| Quadratic extrapolation (Table 8) | 0.6 → 97.9% | 1.4 → 100.0% | 99.2% |
+
+With the quadratic forecast, keeping the CV expansion 1.4 unchanged for the radial tube leads to 0.0% success (100% timeouts), whereas re-selecting on Hotel restores 97.9%. The preferred tube geometry changes with the residual structure of the point forecast.
 
 ## Data
 
@@ -111,6 +121,15 @@ python src/draw_extra.py       # Figures 7, 11, 14, 15
 
 `fig_paired()` computes all five McNemar statistics dynamically from `study_v3.json` (`paired_test.outcomes`) rather than using hard-coded values. Figures are drawn at 600 dpi; on systems without Microsoft Arial the scripts fall back automatically to Liberation Sans or DejaVu Sans (including mathtext) to avoid font warnings.
 
+### Reproduce the predictor generalization study (Section 3.9)
+
+```bash
+python src/study_predictor.py    # writes results/predictor_study.json, predictor_table.csv and frozen_hotel_params.json
+python src/draw_predictor.py     # writes figures/fig19_predictor.png (Figure 19) from predictor_study.json
+```
+
+`study_predictor.py` checks its CV baseline against `results/cv_reference.json` (all six configurations must match 240/240 test episodes), freezes Hotel-selected factors to `results/frozen_hotel_params.json` before evaluating UCY test episodes, and uses `exact_mcnemar()` for paired tests. `plot_style.py` holds the shared plotting style used by `draw_predictor.py`.
+
 ### Regenerate the episode lists
 
 ```bash
@@ -128,6 +147,9 @@ calibrated-quantile-tubes/
 │   ├── study_extra.py           # prefix rule, commit, gate, offset baselines
 │   ├── study_arrival.py         # arrival-time shift experiments
 │   ├── export_episodes.py       # deterministic export of episode lists
+│   ├── study_predictor.py       # predictor generalization study (Section 3.9)
+│   ├── draw_predictor.py        # predictor comparison bar chart (Figure 19)
+│   ├── plot_style.py            # shared plotting style helper
 │   ├── draw_v3.py               # main figures (Arial, 600 dpi, colour-blind-safe palette)
 │   ├── draw_trajectory.py       # trajectory illustration (Figure 4)
 │   └── draw_extra.py            # unreachable, commit shares and arrival figures
@@ -137,9 +159,13 @@ calibrated-quantile-tubes/
 │   ├── study_v3.json            # commit-aware calibration, coverage, noise, replicate draws, geometry
 │   ├── extra_study.json         # prefix / commit / gate / offset studies
 │   ├── prefix_test.json         # longest-clear-prefix test results
-│   └── arrival_study.json       # arrival-time shifts (Table 6 and Figure 15)
+│   ├── arrival_study.json       # arrival-time shifts (Table 6 and Figure 15)
+│   ├── cv_reference.json        # CV design-point reference baseline for predictor_study.py
+│   ├── predictor_study.json     # Section 3.9 CV vs quadratic results, per-episode outcomes and McNemar
+│   ├── predictor_table.csv      # flat summary table of Section 3.9 metrics
+│   └── frozen_hotel_params.json # Hotel-selected parameters frozen prior to test evaluation
 ├── episodes/                    # generated episode lists (validation + test)
-├── figures/                     # final figures of the manuscript (PNG, 600 dpi)
+├── figures/                     # manuscript figures (Figure 1-19 PNGs, 600 dpi)
 ├── data/                        # raw data directory (not tracked; see Data)
 ├── LICENSE                      # MIT
 ├── requirements.txt
@@ -156,24 +182,27 @@ calibrated-quantile-tubes/
 
 ## Acknowledgments
 
-The author thanks Prof. Zhijun Guo from the School of Information Engineering, Nanchang University, for helpful comments on the manuscript.
+The authors thank Prof. Zhijun Guo from the School of Information Engineering, Nanchang University, for helpful comments on the manuscript.
 
 ## Citation
 
-If this repository or the manuscript is useful, please cite the TechRxiv preprint (the DOI will be inserted after posting):
+If this repository or the manuscript is useful in your work, please cite it using the metadata below (a journal DOI and citation entry will be added upon publication):
 
 ```bibtex
 @misc{lu2026calibrated,
-  author       = {Lu, Hongwei},
+  author       = {Lu, Hongwei and Wu, Chuhan},
   title        = {Calibrated Lead-Time Quantile Tubes for Committed Mobile-Robot Motion Through Pedestrian Crossings},
   year         = {2026},
-  howpublished = {TechRxiv preprint},
-  note         = {Preprint DOI to be inserted upon posting}
+  howpublished = {GitHub repository},
+  url          = {https://github.com/3055774603-max/calibrated-quantile-tubes}
 }
 ```
 
-Author: Hongwei Lu, Department of Automation, School of Information Engineering, Nanchang University, Nanchang 330031, China.
-ORCID: [0009-0001-2511-9118](https://orcid.org/0009-0001-2511-9118). Correspondence: 5905123081@email.ncu.edu.cn.
+Authors:
+- Hongwei Lu (corresponding author), Department of Automation, School of Information Engineering, Nanchang University, Nanchang 330031, China. ORCID: [0009-0001-2511-9118](https://orcid.org/0009-0001-2511-9118). Email: 5905123081@email.ncu.edu.cn
+- Chuhan Wu, School of Advanced Manufacturing, Nanchang University, Nanchang 330031, China. Email: 5904125054@email.ncu.edu.cn
+
+Hongwei Lu and Chuhan Wu contributed equally to this work.
 
 ## License
 

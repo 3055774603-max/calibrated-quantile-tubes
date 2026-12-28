@@ -1,0 +1,336 @@
+{
+  "sha256": "51534425a73cb785460d1c2d15dd19ce5cd27c860ac56dca44fcff19d81524d0",
+  "protocol_version": "P2-v1",
+  "rule_name": "fixed_level_0.99_hotel_alpha_selection",
+  "level": 0.99,
+  "commit": 4,
+  "arrival_cap": 17,
+  "grid": [
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8
+  ],
+  "tie_break_rule": "Maximize Hotel success_rate; among ties with non-null mean_arrival <= 17 choose max alpha; if no tied-maximizer has mean_arrival <= 17, among all ties of max success_rate choose min (mean_arrival if not None else 99.0, -alpha).",
+  "selected": {
+    "cv": {
+      "level": 0.99,
+      "scales": {
+        "RAD": 1.4,
+        "ELLX": 1.8,
+        "RAW": 1.0,
+        "ELL": 1.0,
+        "NEAR": 1.0,
+        "CV": 1.0
+      }
+    },
+    "quad": {
+      "level": 0.99,
+      "scales": {
+        "RAD": 0.6,
+        "ELLX": 1.4,
+        "RAW": 1.0,
+        "ELL": 1.0,
+        "NEAR": 1.0,
+        "CV": 1.0
+      }
+    }
+  },
+  "hotel_sweeps": {
+    "cv": {
+      "RAD": {
+        "0.6": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 1,
+          "n_timeout": 0,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.016666666666666666,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.423728813559322
+        },
+        "0.8": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.0
+        },
+        "1.0": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.216666666666665
+        },
+        "1.2": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.716666666666665
+        },
+        "1.4": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 17.0
+        },
+        "1.6": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 17.016666666666666
+        },
+        "1.8": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 17.516666666666666
+        }
+      },
+      "ELLX": {
+        "0.6": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 1,
+          "n_timeout": 0,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.016666666666666666,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.169491525423728
+        },
+        "0.8": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 1,
+          "n_timeout": 0,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.016666666666666666,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.423728813559322
+        },
+        "1.0": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.666666666666666
+        },
+        "1.2": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.95
+        },
+        "1.4": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.966666666666667
+        },
+        "1.6": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.983333333333333
+        },
+        "1.8": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.983333333333333
+        }
+      }
+    },
+    "quad": {
+      "RAD": {
+        "0.6": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 1,
+          "n_timeout": 0,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.016666666666666666,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.915254237288135
+        },
+        "0.8": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 0,
+          "n_timeout": 1,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.016666666666666666,
+          "mean_arrival": 17.915254237288135
+        },
+        "1.0": {
+          "n": 60,
+          "n_success": 42,
+          "n_collision": 0,
+          "n_timeout": 18,
+          "success_rate": 0.7,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.3,
+          "mean_arrival": 18.0
+        },
+        "1.2": {
+          "n": 60,
+          "n_success": 0,
+          "n_collision": 0,
+          "n_timeout": 60,
+          "success_rate": 0.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 1.0,
+          "mean_arrival": null
+        },
+        "1.4": {
+          "n": 60,
+          "n_success": 0,
+          "n_collision": 0,
+          "n_timeout": 60,
+          "success_rate": 0.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 1.0,
+          "mean_arrival": null
+        },
+        "1.6": {
+          "n": 60,
+          "n_success": 0,
+          "n_collision": 0,
+          "n_timeout": 60,
+          "success_rate": 0.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 1.0,
+          "mean_arrival": null
+        },
+        "1.8": {
+          "n": 60,
+          "n_success": 0,
+          "n_collision": 0,
+          "n_timeout": 60,
+          "success_rate": 0.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 1.0,
+          "mean_arrival": null
+        }
+      },
+      "ELLX": {
+        "0.6": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 1,
+          "n_timeout": 0,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.016666666666666666,
+          "timeout_rate": 0.0,
+          "mean_arrival": 15.864406779661017
+        },
+        "0.8": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.0
+        },
+        "1.0": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.033333333333335
+        },
+        "1.2": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.183333333333334
+        },
+        "1.4": {
+          "n": 60,
+          "n_success": 60,
+          "n_collision": 0,
+          "n_timeout": 0,
+          "success_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "mean_arrival": 16.383333333333333
+        },
+        "1.6": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 0,
+          "n_timeout": 1,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.016666666666666666,
+          "mean_arrival": 16.8135593220339
+        },
+        "1.8": {
+          "n": 60,
+          "n_success": 59,
+          "n_collision": 0,
+          "n_timeout": 1,
+          "success_rate": 0.9833333333333333,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.016666666666666666,
+          "mean_arrival": 16.949152542372882
+        }
+      }
+    }
+  }
+}
